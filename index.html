@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Chico — Especialidad & Unas Cositas Más</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0e0d0b;
+    --chalk: #f0ebe0;
+    --warm-white: #faf7f2;
+    --orange: #e8622a;
+    --orange-muted: #c44e1e;
+    --green: #3a5c3a;
+    --cream: #d9cdb8;
+    --mid: #5a5548;
+    --dark-surface: #161410;
+    --border: rgba(240,235,224,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--chalk);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(14,13,11,0.95), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--chalk);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 8rem 2rem 4rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(8rem, 22vw, 22rem);
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(240,235,224,0.04);
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    top: 50%;
+    transform: translateY(-50%);
+    letter-spacing: -0.03em;
+  }
+
+  .mascot {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 1.5rem;
+    animation: float 4s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(4.5rem, 14vw, 11rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--orange);
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid);
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1.1s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1.3s ease both;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.25s;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: var(--black);
+    border: 2px solid var(--orange);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--orange);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--chalk);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--chalk);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 0;
+    background: var(--dark-surface);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-item {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    padding: 0 2.5rem;
+    white-space: nowrap;
+  }
+
+  .marquee-item span {
+    color: var(--orange);
+    margin-right: 2.5rem;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTION LAYOUT ─── */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 3rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+  }
+
+  /* ─── MENU ─── */
+  #menu {
+    max-width: 100%;
+    padding: 6rem 0;
+    background: var(--dark-surface);
+  }
+
+  #menu > .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .menu-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .menu-tab {
+    padding: 0.75rem 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: -1px;
+  }
+
+  .menu-tab:hover { color: var(--chalk); }
+  .menu-tab.active {
+    color: var(--chalk);
+    border-bottom-color: var(--orange);
+  }
+
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  @media (max-width: 700px) {
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+    padding-right: 3rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .menu-item:hover { background: rgba(240,235,224,0.02); }
+
+  .item-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .item-desc {
+    font-size: 0.6rem;
+    color: var(--mid);
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+    text-transform: lowercase;
+  }
+
+  .item-price {
+    font-size: 0.85rem;
+    color: var(--orange);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .item-badge {
+    display: inline-block;
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--green);
+    color: #a8d4a8;
+    padding: 0.15rem 0.45rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  .extras-bar {
+    margin-top: 2rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--border);
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    background: rgba(240,235,224,0.02);
+  }
+
+  .extras-bar-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-right: 1rem;
+  }
+
+  .extra-item {
+    font-size: 0.68rem;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+  }
+
+  .extra-item b { color: var(--orange); }
+
+  /* ─── ABOUT ─── */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  @media (max-width: 800px) {
+    .about-layout { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  .about-image {
+    position: relative;
+  }
+
+  .about-image-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--dark-surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-image-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232,98,42,0.08) 0%, transparent 60%);
+  }
+
+  .storefront-svg {
+    width: 65%;
+    opacity: 0.6;
+  }
+
+  .about-text p {
+    font-size: 0.78rem;
+    line-height: 1.9;
+    color: var(--cream);
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.03em;
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .stat-item .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 0.3rem;
+  }
+
+  /* ─── TIENDA ─── */
+  #tienda {
+    max-width: 100%;
+    padding: 6rem 0;
+    background: linear-gradient(180deg, var(--black) 0%, #1a1512 100%);
+  }
+
+  #tienda > .inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .tienda-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  .tienda-card {
+    background: var(--black);
+    padding: 2rem 1.75rem;
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .tienda-card:hover { background: var(--dark-surface); }
+
+  .tienda-origin {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.6rem;
+  }
+
+  .tienda-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.02em;
+  }
+
+  .tienda-detail {
+    font-size: 0.62rem;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+
+  .tienda-price {
+    font-size: 1.5rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    color: var(--chalk);
+  }
+
+  .tienda-price sup {
+    font-size: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-weight: 400;
+    color: var(--mid);
+    margin-left: 0.2rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .footer-logo em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--orange);
+  }
+
+  .footer-info {
+    text-align: right;
+  }
+
+  .footer-info p {
+    font-size: 0.65rem;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+    line-height: 1.9;
+  }
+
+  .footer-info a {
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .footer-info a:hover { color: var(--orange); }
+
+  .footer-copy {
+    width: 100%;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    font-size: 0.58rem;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ─── SCROLL FADE ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── MOBILE NAV ─── */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-cta { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">café chico</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Carta</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#tienda">Tienda</a></li>
+    <li><a href="#visita">Visítanos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-text">CHICO</div>
+
+  <!-- SVG Mascot -->
+  <svg class="mascot" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- cup body -->
+    <path d="M20 28 L24 72 Q24 76 29 76 L61 76 Q66 76 66 72 L70 28 Z" fill="#e8622a"/>
+    <!-- cup lid -->
+    <rect x="16" y="20" width="58" height="10" rx="5" fill="#f0ebe0"/>
+    <!-- sip hole -->
+    <rect x="38" y="17" width="14" height="6" rx="3" fill="#c44e1e"/>
+    <!-- face -->
+    <circle cx="37" cy="48" r="3" fill="#0e0d0b"/>
+    <circle cx="53" cy="48" r="3" fill="#0e0d0b"/>
+    <!-- smile -->
+    <path d="M37 58 Q45 65 53 58" stroke="#0e0d0b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <!-- left arm -->
+    <path d="M20 42 Q10 38 8 50" stroke="#e8622a" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <circle cx="8" cy="52" r="3" fill="#e8622a"/>
+    <!-- right arm (peace sign) -->
+    <path d="M70 42 Q80 38 82 50" stroke="#e8622a" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M82 50 L85 44 M82 50 L86 50" stroke="#e8622a" stroke-width="2" stroke-linecap="round"/>
+    <!-- legs -->
+    <path d="M36 76 L32 86" stroke="#e8622a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M54 76 L58 86" stroke="#e8622a" stroke-width="3" stroke-linecap="round"/>
+    <!-- shoes -->
+    <ellipse cx="30" cy="87" rx="5" ry="3" fill="#f0ebe0"/>
+    <ellipse cx="60" cy="87" rx="5" ry="3" fill="#f0ebe0"/>
+  </svg>
+
+  <p class="hero-eyebrow">Cafés de Especialidad</p>
+  <h1 class="hero-title">café<br><em>chico</em></h1>
+  <p class="hero-sub">y unas cositas más</p>
+
+  <div class="hero-cta">
+    <a href="#menu" class="btn btn-primary">Ver la Carta</a>
+    <a href="#visita" class="btn btn-outline">Cómo Llegar</a>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>☕</span> Especialidad</div>
+    <div class="marquee-item"><span>✦</span> Cold Brew</div>
+    <div class="marquee-item"><span>☕</span> Espresso</div>
+    <div class="marquee-item"><span>✦</span> Flat White</div>
+    <div class="marquee-item"><span>☕</span> Matcha</div>
+    <div class="marquee-item"><span>✦</span> Batch Brew</div>
+    <div class="marquee-item"><span>☕</span> Tostado por Átmans</div>
+    <div class="marquee-item"><span>✦</span> Oatly Barista</div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item"><span>☕</span> Especialidad</div>
+    <div class="marquee-item"><span>✦</span> Cold Brew</div>
+    <div class="marquee-item"><span>☕</span> Espresso</div>
+    <div class="marquee-item"><span>✦</span> Flat White</div>
+    <div class="marquee-item"><span>☕</span> Matcha</div>
+    <div class="marquee-item"><span>✦</span> Batch Brew</div>
+    <div class="marquee-item"><span>☕</span> Tostado por Átmans</div>
+    <div class="marquee-item"><span>✦</span> Oatly Barista</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<div id="menu">
+<div class="inner">
+  <p class="section-label reveal">La Carta</p>
+  <h2 class="section-title reveal">Lo que<br><em>servimos</em></h2>
+
+  <div class="menu-tabs reveal">
+    <button class="menu-tab active" data-tab="caliente">Caliente</button>
+    <button class="menu-tab" data-tab="frio">Frío</button>
+    <button class="menu-tab" data-tab="comida">Comida</button>
+  </div>
+
+  <!-- CALIENTE -->
+  <div class="menu-panel active" id="tab-caliente">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div><div class="item-name">Espresso</div></div>
+        <div class="item-price">1.7€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Americano</div></div>
+        <div class="item-price">2€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Cortado</div></div>
+        <div class="item-price">2€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Cappuccino</div></div>
+        <div class="item-price">2.2€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Café con Leche</div></div>
+        <div class="item-price">2.4€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Flat White</div></div>
+        <div class="item-price">2.6€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Batch Brew</div><div class="item-desc">Filtrado</div></div>
+        <div class="item-price">2.9€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Matcha Latte</div></div>
+        <div class="item-price">3.8€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Té</div></div>
+        <div class="item-price">2€</div>
+      </div>
+    </div>
+    <div class="extras-bar">
+      <span class="extras-bar-label">Extras:</span>
+      <span class="extra-item">Hielo <b>+0.2€</b></span>
+      <span class="extra-item">Leche Vegetal Oatly <b>+0.3€</b></span>
+      <span class="extra-item">Dosis Extra Café <b>+0.5€</b></span>
+    </div>
+  </div>
+
+  <!-- FRÍO -->
+  <div class="menu-panel" id="tab-frio">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div><div class="item-name">Iced Americano</div></div>
+        <div class="item-price">2.4€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Iced Cortado</div></div>
+        <div class="item-price">2.4€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Iced Latte</div></div>
+        <div class="item-price">3.2€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Iced Chico</div>
+          <div class="item-desc">espresso, vainilla, sirope de naranja y hielo</div>
+        </div>
+        <div class="item-price">3.5€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Cold Brew</div></div>
+        <div class="item-price">3.5€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Cold Brew Spritz Chico</div>
+          <div class="item-desc">cold brew, soda, sirope de naranja y hielo</div>
+        </div>
+        <div class="item-price">4€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Iced Matcha Latte</div></div>
+        <div class="item-price">4€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Espresso Tónica</div></div>
+        <div class="item-price">3.6€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Té Helado</div></div>
+        <div class="item-price">2€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Zumo de Naranja</div></div>
+        <div class="item-price">3€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Tónica / Guaraná</div></div>
+        <div class="item-price">2€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Refrescos</div></div>
+        <div class="item-price">2€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Cerveza Estrella</div></div>
+        <div class="item-price">2.8€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Cervezas Especiales</div></div>
+        <div class="item-price">4€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Agua / Agua con Gas</div></div>
+        <div class="item-price">1.2 / 2€</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMIDA -->
+  <div class="menu-panel" id="tab-comida">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div><div class="item-name">Croissant</div></div>
+        <div class="item-price">2€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Croissant Pistacho / Avellanas</div></div>
+        <div class="item-price">3.4€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Cookie Zanahoria<span class="item-badge">V</span></div>
+        </div>
+        <div class="item-price">2€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Bizcocho Banana<span class="item-badge">V</span></div>
+        </div>
+        <div class="item-price">2.5€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Brownie<span class="item-badge">V</span></div>
+        </div>
+        <div class="item-price">3€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Bikini Jamón y Queso</div></div>
+        <div class="item-price">3.9€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Bikini Atún</div></div>
+        <div class="item-price">3.9€</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Pan de Queso <small style="color:var(--mid);font-size:0.65rem;">6 uni.</small></div></div>
+        <div class="item-price">2.5€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Pan de Queso Vegano<span class="item-badge">V</span> <small style="color:var(--mid);font-size:0.65rem;">6 uni.</small></div>
+        </div>
+        <div class="item-price">2.5€</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="about-layout">
+    <div class="about-image reveal">
+      <div class="about-image-frame">
+        <!-- Stylized storefront illustration -->
+        <svg class="storefront-svg" viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="180" height="240" rx="4" fill="#161410" stroke="rgba(240,235,224,0.1)" stroke-width="1.5"/>
+          <!-- awning -->
+          <rect x="10" y="10" width="180" height="45" rx="4" fill="#1a1714"/>
+          <!-- logo text -->
+          <text x="100" y="38" font-family="serif" font-size="18" font-weight="bold" fill="#f0ebe0" text-anchor="middle">café chico</text>
+          <!-- door -->
+          <rect x="70" y="90" width="60" height="110" rx="2" fill="#1a1714" stroke="rgba(240,235,224,0.15)" stroke-width="1"/>
+          <!-- window left -->
+          <rect x="18" y="90" width="44" height="80" rx="2" fill="#1a1714" stroke="rgba(240,235,224,0.1)" stroke-width="1"/>
+          <!-- window right -->
+          <rect x="138" y="90" width="44" height="80" rx="2" fill="#1a1714" stroke="rgba(240,235,224,0.1)" stroke-width="1"/>
+          <!-- ground line -->
+          <line x1="10" y1="210" x2="190" y2="210" stroke="rgba(240,235,224,0.06)" stroke-width="1"/>
+          <!-- table outside -->
+          <rect x="22" y="210" width="36" height="4" fill="rgba(240,235,224,0.15)" rx="1"/>
+          <rect x="28" y="214" width="4" height="14" fill="rgba(240,235,224,0.1)" rx="1"/>
+          <rect x="42" y="214" width="4" height="14" fill="rgba(240,235,224,0.1)" rx="1"/>
+          <!-- orange accent -->
+          <rect x="10" y="55" width="180" height="3" fill="#e8622a" opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="about-text reveal">
+      <p class="section-label">Nosotros</p>
+      <h2 class="section-title">Un café<br><em>con alma</em></h2>
+      <p>En Café Chico creemos que un buen café no necesita ser complicado. Solo necesita ser honesto — buena materia prima, buen trabajo y una taza que te deje con ganas de otra.</p>
+      <p>Trabajamos con cafés de especialidad tostados por <strong>Átmans</strong>, con origen en Brasil, Colombia y Etiopía. Cada taza tiene nombre, historia y terroir.</p>
+      <p>Pequeño por fuera. Grande por dentro.</p>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Orígenes de café</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Especialidad</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">☕</div>
+          <div class="stat-label">Tostado por Átmans</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIENDA -->
+<div id="tienda">
+<div class="inner">
+  <p class="section-label reveal">Tienda</p>
+  <h2 class="section-title reveal">Para llevar<br><em>a casa</em></h2>
+
+  <div class="tienda-grid reveal">
+    <div class="tienda-card">
+      <div class="tienda-origin">Brasil</div>
+      <div class="tienda-name">Café Sta. Paula</div>
+      <div class="tienda-detail">250g — Tostado por Átmans</div>
+      <div class="tienda-price">10.95<sup>€</sup></div>
+    </div>
+    <div class="tienda-card">
+      <div class="tienda-origin">Colombia</div>
+      <div class="tienda-name">Café Las Perlitas</div>
+      <div class="tienda-detail">250g — Tostado por Átmans</div>
+      <div class="tienda-price">16.15<sup>€</sup></div>
+    </div>
+    <div class="tienda-card">
+      <div class="tienda-origin">Etiopía</div>
+      <div class="tienda-name">Café Bombe</div>
+      <div class="tienda-detail">250g — Tostado por Átmans</div>
+      <div class="tienda-price">14.60<sup>€</sup></div>
+    </div>
+    <div class="tienda-card">
+      <div class="tienda-origin">Matcha</div>
+      <div class="tienda-name">Toto Organics</div>
+      <div class="tienda-detail">50g — Premium Grade</div>
+      <div class="tienda-price">19<sup>€</sup></div>
+    </div>
+    <div class="tienda-card">
+      <div class="tienda-origin">Leche Vegetal</div>
+      <div class="tienda-name">Oatly Barista</div>
+      <div class="tienda-detail">1 Litro</div>
+      <div class="tienda-price">2.90<sup>€</sup></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- VISITA -->
+<section id="visita">
+  <div class="reveal">
+    <p class="section-label">Encuéntranos</p>
+    <h2 class="section-title">Ven a<br><em>vernos</em></h2>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;" class="reveal">
+    <div>
+      <div style="border:1px solid var(--border);padding:2.5rem;background:var(--dark-surface);">
+        <p style="font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);margin-bottom:1.5rem;">Horarios</p>
+        <div style="display:flex;flex-direction:column;gap:0.7rem;">
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:0.7rem;">
+            <span style="font-size:0.72rem;letter-spacing:0.08em;">Lunes – Viernes</span>
+            <span style="font-size:0.72rem;color:var(--cream);">8:00 – 14:00</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:0.7rem;">
+            <span style="font-size:0.72rem;letter-spacing:0.08em;">Sábados / Festivos</span>
+            <span style="font-size:0.72rem;color:var(--cream);">9:00 – 14:00</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-size:0.72rem;letter-spacing:0.08em;">Domingos</span>
+            <span style="font-size:0.72rem;color:var(--mid);">Cerrado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:0.78rem;line-height:1.9;color:var(--cream);margin-bottom:1.5rem;letter-spacing:0.03em;">Una cafetería pequeña con mucho carácter. Ven, pide algo rico y quédate un rato — o llévalo todo.</p>
+      <p style="font-size:0.65rem;letter-spacing:0.1em;color:var(--mid);line-height:2;">
+        <a href="https://www.instagram.com/cafechicobcn/?utm_source=ig_web_button_share_sheet" target="_blank">@Café Chico</a><br>
+        Tel: 931 43 66 97<br>
+        Café Chico, Carrer de las Navas de Tolosa, 320, Sant Andreu, 08027 Barcelona
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">café<br><em>chico</em></div>
+  <div class="footer-info">
+    <p>Cafés de Especialidad</p>
+    <p>y unas cositas más</p>
+    <p style="margin-top:0.75rem;"><a href="#">@cafechico</a></p>
+  </div>
+  <div class="footer-copy">
+    <span>© 2025 Café Chico</span>
+    
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
